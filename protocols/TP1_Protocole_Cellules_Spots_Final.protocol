@@ -1,0 +1,110 @@
+<protocol VERSION="4">
+<blocks>
+<block ID="785257618" blockType="plugins.tprovoost.bestthreshold.BestThreshold" className="plugins.tprovoost.bestthreshold.BestThreshold" collapsed="false" definedName="Best Threshold" height="180" keepsResults="true" width="212" xLocation="0" yLocation="0">
+<variables>
+<input>
+<variable ID="Input" name="Input" runtime="false" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/save/Some cells.jpg (ch 2).tif" visible="true"/>
+<variable ID="Method" name="Method" runtime="false" value="Otsu" visible="true"/>
+<variable ID="Channel" name="Channel" runtime="false" value="0" visible="true"/>
+<variable ID="Slice" name="Slice" runtime="false" value="0" visible="true"/>
+<variable ID="Time" name="Time" runtime="false" value="0" visible="true"/>
+</input>
+<output>
+<variable ID="result" name="result" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="1228723956" blockType="plugins.adufour.thresholder.Thresholder" className="plugins.adufour.thresholder.Thresholder" collapsed="false" definedName="Thresholder" height="179" keepsResults="true" width="277" xLocation="0" yLocation="192">
+<variables>
+<input>
+<variable ID="Input" name="Input" runtime="false" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/save/Some cells.jpg (ch 2).tif" visible="true"/>
+<variable ID="channel" name="channel" runtime="false" value="0" visible="true"/>
+<variable ID="Manual thresholds" name="Manual thresholds" runtime="false" visible="true"/>
+<variable ID="Treat as percentiles" name="Treat as percentiles" runtime="false" value="false" visible="true"/>
+</input>
+<output>
+<variable ID="output" name="Binary output" runtime="false" visible="true"/>
+<variable ID="ROI" name="ROI" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="2128046572" blockType="plugins.adufour.connectedcomponents.ConnectedComponents" className="plugins.adufour.connectedcomponents.ConnectedComponents" collapsed="false" definedName="Connected Components" height="427" keepsResults="true" width="314" xLocation="285" yLocation="1">
+<variables>
+<input>
+<variable ID="input" name="Input" runtime="false" visible="true"/>
+<variable ID="method" name="Extraction mode" runtime="false" value="BACKGROUND" visible="true"/>
+<variable ID="value" name="Value" runtime="false" value="0" visible="true"/>
+<variable ID="no edge (X)" name="Remove border objects (X)" runtime="false" value="true" visible="true"/>
+<variable ID="no edge (Y)" name="Remove border objects (Y)" runtime="false" value="true" visible="true"/>
+<variable ID="no edge (Z)" name="Remove border objects (Z)" runtime="false" value="true" visible="true"/>
+<variable ID="size filter" name="Filter objects by size" runtime="false" value="true" visible="true"/>
+<variable ID="min. size" name="Min. size" runtime="false" value="10" visible="true"/>
+<variable ID="max. size" name="Max. size" runtime="false" value="10000" visible="true"/>
+<variable ID="Export to Excel" name="Export to Excel" runtime="false" value="false" visible="true"/>
+<variable ID="Excel file" name="Excel file" runtime="false" value="" visible="true"/>
+</input>
+<output>
+<variable ID="labeled sequence" name="output" runtime="false" visible="true"/>
+<variable ID="objects" name="components" runtime="false" visible="true"/>
+<variable ID="list of extracted ROI" name="list of ROI" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="1530884953" blockType="plugins.fab.waveletspotdetectorblock.WaveletSpotDetectorBlock" className="plugins.fab.waveletspotdetectorblock.WaveletSpotDetectorBlock" collapsed="false" definedName="Wavelet Spot Detector Block" height="464" keepsResults="true" width="362" xLocation="601" yLocation="0">
+<variables>
+<input>
+<variable ID="input Sequence" name="input Sequence" runtime="false" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/save/Some cells.jpg (ch 1).tif" visible="true"/>
+<variable ID="Spot to detect" name="Spot to detect" runtime="false" value="BRIGHT_SPOT" visible="true"/>
+<variable ID="input Sequence ROIs" name="ROIs from sequence for WAT" runtime="false" value="Active Sequence" visible="true"/>
+<variable ID="Compute WAT considering ROI" name="Compute WAT considering ROI" runtime="false" value="false" visible="true"/>
+<variable ID="ROIs for detection mask" name="ROIs for detection mask" runtime="false" value="" visible="true"/>
+<variable ID="Scale 1" name="Scale 1" runtime="false" value="false" visible="true"/>
+<variable ID="Scale 2" name="Scale 2" runtime="false" value="true" visible="true"/>
+<variable ID="Scale 3" name="Scale 3" runtime="false" value="false" visible="true"/>
+<variable ID="Scale 4" name="Scale 4" runtime="false" value="false" visible="true"/>
+<variable ID="Scale 5" name="Scale 5" runtime="false" value="false" visible="true"/>
+<variable ID="Th. scale 1:" name="Th. scale 1:" runtime="false" value="100" visible="false"/>
+<variable ID="Th. scale 2:" name="Th. scale 2:" runtime="false" value="80" visible="false"/>
+<variable ID="Th. scale 3:" name="Th. scale 3:" runtime="false" value="100" visible="false"/>
+<variable ID="Th. scale 4:" name="Th. scale 4:" runtime="false" value="100" visible="false"/>
+<variable ID="Th. scale 5:" name="Th. scale 5:" runtime="false" value="100" visible="false"/>
+<variable ID="Force 2D Wavelets" name="Force 2D Wavelets" runtime="false" value="false" visible="true"/>
+</input>
+<output>
+<variable ID="binary Spot Sequence" name="binary Spot Sequence" runtime="false" visible="true"/>
+<variable ID="detection as ROIs" name="detection as ROIs" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="858645998" blockType="plugins.adufour.blocks.tools.roi.GetROIFromSequence" className="plugins.adufour.blocks.tools.roi.GetROIFromSequence" collapsed="false" definedName="Get ROI from sequence" height="105" keepsResults="true" width="249" xLocation="213" yLocation="482">
+<variables>
+<input>
+<variable ID="input sequence" name="Source" runtime="false" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/save/Figure_C1_Segmentation_Noyaux.tif" visible="true"/>
+<variable ID="selection state of ROI to extract" name="ROI to get" runtime="false" value="ALL" visible="true"/>
+</input>
+<output>
+<variable ID="extracted rois" name="List of ROI" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="398794131" blockType="plugins.adufour.roi.ROIInclusionAnalysis" className="plugins.adufour.roi.ROIInclusionAnalysis" collapsed="false" definedName="ROI Inclusion analysis" height="151" keepsResults="true" width="366" xLocation="609" yLocation="488">
+<variables>
+<input>
+<variable ID="Outer ROI" name="Outer (enclosing) ROI" runtime="false" visible="true"/>
+<variable ID="Inner ROI" name="Inner (enclosed) ROI" runtime="false" visible="true"/>
+<variable ID="Include overlap" name="Include overlapping ROI" runtime="false" value="false" visible="true"/>
+<variable ID="Input sequence" name="Input sequence (for path export)" runtime="false" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/Some cells.jpg" visible="true"/>
+</input>
+<output>
+<variable ID="workbook" name="Analysis" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+</blocks>
+<links>
+<link dstBlockID="1228723956" dstVarID="Manual thresholds" srcBlockID="785257618" srcVarID="result"/>
+<link dstBlockID="2128046572" dstVarID="input" srcBlockID="1228723956" srcVarID="output"/>
+<link dstBlockID="398794131" dstVarID="Inner ROI" srcBlockID="1530884953" srcVarID="detection as ROIs"/>
+<link dstBlockID="398794131" dstVarID="Outer ROI" srcBlockID="858645998" srcVarID="extracted rois"/>
+</links>
+</protocol>
