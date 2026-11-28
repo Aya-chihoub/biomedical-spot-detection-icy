@@ -1,0 +1,133 @@
+<protocol VERSION="4">
+<blocks>
+<workflow ID="1060240800" blockType="plugins.tprovoost.sequenceblocks.loop.SequenceFrameBatch" className="plugins.tprovoost.sequenceblocks.SequenceBlocks" collapsed="false" definedName="Sequence frame batch" height="640" keepsResults="true" width="917" xLocation="98" yLocation="1">
+<blocks>
+<block ID="1994272729" blockType="plugins.tprovoost.bestthreshold.BestThreshold" className="plugins.tprovoost.bestthreshold.BestThreshold" collapsed="false" definedName="Best Threshold" height="180" keepsResults="true" width="199" xLocation="99" yLocation="48">
+<variables>
+<input>
+<variable ID="Input" name="Input" runtime="false" visible="true"/>
+<variable ID="Method" name="Method" runtime="false" value="Triangle" visible="true"/>
+<variable ID="Channel" name="Channel" runtime="false" value="0" visible="true"/>
+<variable ID="Slice" name="Slice" runtime="false" value="0" visible="true"/>
+<variable ID="Time" name="Time" runtime="false" value="0" visible="true"/>
+</input>
+<output>
+<variable ID="result" name="result" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="1170931678" blockType="plugins.adufour.thresholder.Thresholder" className="plugins.adufour.thresholder.Thresholder" collapsed="false" definedName="Thresholder" height="175" keepsResults="true" width="256" xLocation="30" yLocation="239">
+<variables>
+<input>
+<variable ID="Input" name="Input" runtime="false" visible="true"/>
+<variable ID="channel" name="channel" runtime="false" value="0" visible="true"/>
+<variable ID="Manual thresholds" name="Manual thresholds" runtime="false" visible="true"/>
+<variable ID="Treat as percentiles" name="Treat as percentiles" runtime="false" value="false" visible="true"/>
+</input>
+<output>
+<variable ID="output" name="Binary output" runtime="false" visible="true"/>
+<variable ID="ROI" name="ROI" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="959891782" blockType="plugins.adufour.connectedcomponents.ConnectedComponents" className="plugins.adufour.connectedcomponents.ConnectedComponents" collapsed="false" definedName="Connected Components" height="338" keepsResults="true" width="293" xLocation="374" yLocation="0">
+<variables>
+<input>
+<variable ID="input" name="Input" runtime="false" visible="true"/>
+<variable ID="method" name="Extraction mode" runtime="false" value="BACKGROUND" visible="true"/>
+<variable ID="value" name="Value" runtime="false" value="0" visible="true"/>
+<variable ID="no edge (X)" name="Remove border objects (X)" runtime="false" value="true" visible="true"/>
+<variable ID="no edge (Y)" name="Remove border objects (Y)" runtime="false" value="true" visible="true"/>
+<variable ID="no edge (Z)" name="Remove border objects (Z)" runtime="false" value="true" visible="true"/>
+<variable ID="size filter" name="Filter objects by size" runtime="false" value="true" visible="true"/>
+<variable ID="min. size" name="Min. size" runtime="false" value="2" visible="true"/>
+<variable ID="max. size" name="Max. size" runtime="false" value="10000" visible="true"/>
+<variable ID="Export to Excel" name="Export to Excel" runtime="false" value="true" visible="true"/>
+<variable ID="Excel file" name="Excel file" runtime="false" value="C:\Users\DELL\Documents\Imagerie biomedicale\TP1\Triangle_Tracking_FITC" visible="true"/>
+</input>
+<output>
+<variable ID="labeled sequence" name="output" runtime="false" visible="true"/>
+<variable ID="objects" name="components" runtime="false" visible="true"/>
+<variable ID="list of extracted ROI" name="list of ROI" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="359383501" blockType="plugins.adufour.blocks.tools.ListSize" className="plugins.adufour.blocks.tools.ListSize" collapsed="false" definedName="List size" height="104" keepsResults="true" width="159" xLocation="485" yLocation="353">
+<variables>
+<input>
+<variable ID="list" name="List" runtime="false" type="[Lplugins.adufour.connectedcomponents.ConnectedComponent;" visible="true"/>
+</input>
+<output>
+<variable ID="size" name="Size" runtime="false" visible="true"/>
+</output>
+</variables>
+</block>
+<block ID="1368647715" blockType="plugins.adufour.blocks.tools.Display" className="plugins.adufour.blocks.tools.Display" collapsed="false" definedName="Display" height="83" keepsResults="true" width="146" xLocation="320" yLocation="360">
+<variables>
+<input>
+<variable ID="object" name="object" runtime="false" type="int" visible="true"/>
+</input>
+<output/>
+</variables>
+</block>
+<block CommandLineID="" ID="2030090612" blockType="plugins.adufour.blocks.tools.output.IntegerOutput" className="plugins.adufour.blocks.tools.output.IntegerOutput" collapsed="false" definedName="Integer output" height="64" keepsResults="true" width="183" xLocation="161" yLocation="465">
+<variables>
+<input>
+<variable ID="integer" name="integer" runtime="false" visible="true"/>
+</input>
+<output/>
+</variables>
+</block>
+</blocks>
+<links>
+<link dstBlockID="1994272729" dstVarID="Input" srcBlockID="1060240800" srcVarID="Frame Sequence"/>
+<link dstBlockID="1170931678" dstVarID="Input" srcBlockID="1060240800" srcVarID="Frame Sequence"/>
+<link dstBlockID="1170931678" dstVarID="Manual thresholds" srcBlockID="1994272729" srcVarID="result"/>
+<link dstBlockID="959891782" dstVarID="input" srcBlockID="1170931678" srcVarID="output"/>
+<link dstBlockID="359383501" dstVarID="list" srcBlockID="959891782" srcVarID="objects"/>
+<link dstBlockID="1368647715" dstVarID="object" srcBlockID="359383501" srcVarID="size"/>
+<link dstBlockID="2030090612" dstVarID="integer" srcBlockID="359383501" srcVarID="size"/>
+</links>
+<variables>
+<input>
+<variable ID="Sequence" blockID="1060240800" value="C:/Users/DELL/Documents/Imagerie biomedicale/TP1/Tracking_FITC.tif" visible="true"/>
+<variable ID="1994272729:Input" blockID="1994272729" value="Tracking_FITC (frame 167)" visible="false"/>
+<variable ID="1994272729:Method" blockID="1994272729" value="Triangle" visible="false"/>
+<variable ID="1994272729:Channel" blockID="1994272729" value="0" visible="false"/>
+<variable ID="1994272729:Slice" blockID="1994272729" value="0" visible="false"/>
+<variable ID="1994272729:Time" blockID="1994272729" value="0" visible="false"/>
+<variable ID="1170931678:Input" blockID="1170931678" value="Tracking_FITC (frame 167)" visible="false"/>
+<variable ID="1170931678:channel" blockID="1170931678" value="0" visible="false"/>
+<variable ID="1170931678:Manual thresholds" blockID="1170931678" value="421.0" visible="false"/>
+<variable ID="1170931678:Treat as percentiles" blockID="1170931678" value="false" visible="false"/>
+<variable ID="959891782:input" blockID="959891782" value="Tracking_FITC (frame 167)_thresholded" visible="false"/>
+<variable ID="959891782:method" blockID="959891782" value="BACKGROUND" visible="false"/>
+<variable ID="959891782:value" blockID="959891782" value="0" visible="false"/>
+<variable ID="959891782:no edge (X)" blockID="959891782" value="true" visible="false"/>
+<variable ID="959891782:no edge (Y)" blockID="959891782" value="true" visible="false"/>
+<variable ID="959891782:no edge (Z)" blockID="959891782" value="true" visible="false"/>
+<variable ID="959891782:size filter" blockID="959891782" value="true" visible="false"/>
+<variable ID="959891782:min. size" blockID="959891782" value="2" visible="false"/>
+<variable ID="959891782:max. size" blockID="959891782" value="10000" visible="false"/>
+<variable ID="959891782:Export to Excel" blockID="959891782" value="true" visible="false"/>
+<variable ID="959891782:Excel file" blockID="959891782" value="C:\Users\DELL\Documents\Imagerie biomedicale\TP1\Triangle_Tracking_FITC" visible="false"/>
+<variable ID="359383501:list" blockID="359383501" value="" visible="false"/>
+<variable ID="1368647715:object" blockID="1368647715" value="" visible="false"/>
+<variable ID="2030090612:integer" blockID="2030090612" value="240" visible="false"/>
+</input>
+<output>
+<variable ID="iteration" blockID="1060240800" visible="true"/>
+<variable ID="Frame Sequence" blockID="1060240800" visible="true"/>
+<variable ID="1994272729:result" blockID="1994272729" visible="false"/>
+<variable ID="1170931678:output" blockID="1170931678" visible="false"/>
+<variable ID="1170931678:ROI" blockID="1170931678" visible="false"/>
+<variable ID="959891782:labeled sequence" blockID="959891782" visible="false"/>
+<variable ID="959891782:objects" blockID="959891782" visible="false"/>
+<variable ID="959891782:list of extracted ROI" blockID="959891782" visible="false"/>
+<variable ID="359383501:size" blockID="359383501" visible="false"/>
+</output>
+</variables>
+</workflow>
+</blocks>
+<links/>
+</protocol>
