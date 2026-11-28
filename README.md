@@ -40,6 +40,6 @@ Open the image data in **Icy**, extract the green and blue channels for Part C, 
 
 ## Data availability
 
-The full `Tracking_FITC.tif` (~281 MB) and instructor-provided microscopy data are **not committed**. Redistribution permission should be checked before publishing them.
+The full `Tracking_FITC.tif` (~281 MB) and instructor-provided microscopy data are **not committed**.
 
 This repository documents a course practical performed in **Icy**, not Python-based image detection.
